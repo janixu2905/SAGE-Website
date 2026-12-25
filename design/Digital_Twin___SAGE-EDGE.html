@@ -1,0 +1,1187 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Twin — SAGE-EDGE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="49d03372c5f2226f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0A0D0C',
+        'on-surface': '#E8EEE9',
+        'on-surface-variant': '#8D9990',
+        'surface-container': '#111815',
+        'surface-container-high': '#18211C',
+        'surface-container-highest': '#1F2A24',
+        'outline': '#414845',
+        'outline-variant': '#2B322F',
+        'primary': '#A3B86A',
+        'on-primary': '#161F00',
+        'primary-container': '#283500',
+        'on-primary-container': '#D5EC98',
+        'secondary': '#43C98B',
+        'on-secondary': '#002112',
+        'secondary-container': '#003822',
+        'on-secondary-container': '#79FBB8',
+        'success': '#43C98B',
+        'on-success': '#002112',
+        'warning': '#E9AD48',
+        'on-warning': '#281800',
+        'warning-container': '#432C00',
+        'on-warning-container': '#FFDDAF',
+        'error': '#E45F5F',
+        'on-error': '#410006',
+        'error-container': '#68000F',
+        'on-error-container': '#FFDAD8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-xl': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-surface/80 z-30 lg:hidden hidden" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- Persistent Left Navigation Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 min-h-screen w-64 bg-surface-container border-r border-outline-variant flex flex-col justify-between transition-transform duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0 shrink-0">
+      <div class="flex flex-col">
+        <div class="h-14 px-gutter-lg border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-8 h-8 rounded bg-primary-container border border-primary flex items-center justify-center shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="#A3B86A" stroke-width="1.75"></polygon>
+                <circle cx="12" cy="12" r="3" fill="#43C98B"></circle>
+                <line x1="12" y1="2" x2="12" y2="9" stroke="#A3B86A" stroke-width="1.25"></line>
+                <line x1="21" y1="17" x2="14.6" y2="13.5" stroke="#A3B86A" stroke-width="1.25"></line>
+                <line x1="3" y1="17" x2="9.4" y2="13.5" stroke="#A3B86A" stroke-width="1.25"></line>
+              </svg>
+            </div>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">SAGE-EDGE</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">AICUXORA 2027 · PS-01</span>
+            </div>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse navigation" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant transition-colors duration-state-change ease-state-change hover:text-on-surface hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary shrink-0">
+            <span id="collapse-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">left_panel_close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../mission-control/MissionControl.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">radar</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Mission Control</span>
+          </a>
+          <a href="../digital-twin/DigitalTwin.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container border border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md text-primary shrink-0" aria-hidden="true">developer_board</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Digital Twin</span>
+          </a>
+          <a href="../adaptive-intelligence/AdaptiveIntelligence.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">psychology</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Adaptive Intelligence</span>
+          </a>
+          <a href="../jury-challenge/JuryChallenge.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">science</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Jury Challenge</span>
+          </a>
+          <a href="../live-task-manager/LiveTaskManager.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">memory</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Live Task Manager</span>
+          </a>
+          <a href="#inference-lab" onclick="notifyNav(&#39;Inference &amp; Input Lab&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">grid_on</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Inference &amp; Input Lab</span>
+          </a>
+          <a href="../compression-lab/CompressionOptimizationLab.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Compression Lab</span>
+          </a>
+          <a href="../benchmark-centre/BenchmarkCentre.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">speed</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Benchmark Centre</span>
+          </a>
+          <a href="#model-registry" onclick="notifyNav(&#39;Model Registry&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Model Registry</span>
+          </a>
+          <a href="#architecture-search" onclick="notifyNav(&#39;Architecture Search&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">account_tree</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Architecture Search</span>
+          </a>
+          <a href="#system-diagnostics" onclick="notifyNav(&#39;System Diagnostics&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">monitor_heart</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">System Diagnostics</span>
+          </a>
+          <a href="#evidence-reports" onclick="notifyNav(&#39;Evidence &amp; Reports&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Evidence &amp; Reports</span>
+          </a>
+          <a href="#settings" onclick="notifyNav(&#39;Settings&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-label p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Defense PS-01</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          Adaptive Intelligence. Efficient Execution. Edge Autonomy.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Compact Top Status Bar -->
+      <header class="sticky top-0 z-20 min-h-14 bg-surface-container border-b border-outline-variant px-gutter-lg lg:px-gutter-xl py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <button type="button" onclick="toggleMobileSidebar(true)" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high text-on-surface border border-outline-variant">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">SYSTEM:</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">SAGE-EDGE</span>
+          </div>
+
+          <span class="text-outline hidden sm:inline">|</span>
+
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">HOST:</span>
+            <select id="host-selector" onchange="switchHost(this.value)" aria-label="Target host platform" class="bg-surface-container-high border border-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+              <option value="pi">Raspberry Pi 5 (ARM64)</option>
+              <option value="win">Windows 11 Workstation</option>
+            </select>
+          </div>
+
+          <span class="text-outline hidden md:inline">|</span>
+
+          <div class="flex items-center gap-gutter-xs">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Telemetry connected" id="conn-dot" class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+            <span data-design-text-token="mono-sm" id="conn-label" class="font-mono text-mono-sm text-secondary">CONNECTED</span>
+          </div>
+
+          <div class="hidden xl:flex items-center gap-gutter-md pl-gutter-sm border-l border-outline-variant">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">CPU <strong id="top-cpu" class="text-on-surface">42.6%</strong></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">RAM <strong id="top-ram" class="text-on-surface">2.84 GB</strong></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">MODEL <strong class="text-primary">sage-cnn-int8-pc</strong></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">CTRL <strong class="text-secondary">AUTO</strong></span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="mono-sm" id="live-clock" class="font-mono text-mono-sm text-on-surface-variant tabular-nums hidden sm:inline">08:58:14 UTC</span>
+          <button id="monitor-toggle-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleMonitoring()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span id="monitor-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">pause</span>
+            <span id="monitor-text" data-design-text-token="label-md">Stop Monitoring</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl max-w-[1440px] w-full mx-auto">
+
+        <!-- Header & 9-Tab Hardware Explorer Navigation -->
+        <section class="flex flex-col gap-gutter-lg border-b border-outline-variant pb-gutter-lg">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container border border-secondary font-mono text-mono-sm uppercase whitespace-nowrap">
+                  <span data-design-text-token="mono-sm" id="twin-link-badge">DEVICE: LIVE KERNEL TELEMETRY</span>
+                </span>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container border border-primary font-mono text-mono-sm uppercase whitespace-nowrap">
+                  <span data-design-text-token="mono-sm" id="twin-node-badge">NODE: RPI5-EDGE-01 · 4P / 4L</span>
+                </span>
+                <span data-design-text-token="mono-sm" id="twin-sample-ts" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">SAMPLE: 2026-12-25T08:58:14Z</span>
+              </div>
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface tracking-tight">DIGITAL TWIN — HARDWARE EXPLORER</h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">Granular Linux kernel, CPU topology, memory, thermal, storage, network, and thread observability.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Provenance:</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container font-mono text-mono-sm">MEASURED</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container font-mono text-mono-sm">OS TELEMETRY</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-mono text-mono-sm">ESTIMATED</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high border border-outline-variant text-on-surface-variant font-mono text-mono-sm">UNAVAILABLE</span>
+            </div>
+          </div>
+
+          <!-- 9-Tab Hardware Explorer Bar -->
+          <div class="flex flex-wrap bg-surface-container border border-outline-variant rounded p-gutter-xs gap-gutter-xs" role="tablist" aria-label="Hardware Explorer Tabs">
+            <button type="button" role="tab" data-tab="overview" onclick="switchTwinTab(&#39;overview&#39;, this)" class="twin-tab px-gutter-md py-gutter-xs rounded-sm font-label text-label-md bg-primary text-on-primary">Overview</button>
+            <button type="button" role="tab" data-tab="cpu" onclick="switchTwinTab(&#39;cpu&#39;, this)" class="twin-tab px-gutter-md py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface">CPU</button>
+            <button type="button" role="tab" data-tab="cores" onclick="switchTwinTab(&#39;cores&#39;, this)" class="twin-tab px-gutter-md py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface">Cores &amp; Threads</button>
+            <button type="button" role="tab" data-tab="memory" onclick="switchTwinTab(&#39;memory&#39;, this)" class="twin-tab px-gutter-md py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface">Memory</button>
+            <button type="button" role="tab" data-tab="thermal" onclick="switchTwinTab(&#39;thermal&#39;, this)" class="twin-tab px-gutter-md py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface">Thermal</button>
+            <button type="button" role="tab" data-tab="storage" onclick="switchTwinTab(&#39;storage&#39;, this)" class="twin-tab px-gutter-md py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface">Storage</button>
+            <button type="button" role="tab" data-tab="network" onclick="switchTwinTab(&#39;network&#39;, this)" class="twin-tab px-gutter-md py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface">Network</button>
+            <button type="button" role="tab" data-tab="processes" onclick="switchTwinTab(&#39;processes&#39;, this)" class="twin-tab px-gutter-md py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface">Processes</button>
+            <button type="button" role="tab" data-tab="hwinfo" onclick="switchTwinTab(&#39;hwinfo&#39;, this)" class="twin-tab px-gutter-md py-gutter-xs rounded-sm font-label text-label-md text-on-surface-variant hover:text-on-surface">Hardware Information</button>
+          </div>
+        </section>
+
+        <!-- TAB 1: OVERVIEW -->
+        <div id="panel-overview" class="twin-panel flex flex-col gap-gutter-xl">
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Left Column: Dynamic CPU Summary + Memory -->
+            <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+              <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Logical CPUs &amp; Frequency</h2>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">MEASURED · /proc/stat</span>
+                </header>
+                <div class="flex items-baseline justify-between">
+                  <span id="ov-freq" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">2.40 GHz</span>
+                  <span id="ov-load" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">LOAD: 1.42 · 1.18 · 0.94</span>
+                </div>
+                <div id="ov-core-bars" class="flex flex-col gap-gutter-sm"></div>
+                <button type="button" onclick="switchTwinTabById(&#39;cores&#39;)" class="mt-auto self-start font-label text-label-md text-primary hover:underline">Inspect all logical CPUs &amp; threads →</button>
+              </article>
+
+              <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Memory &amp; Swap</h2>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">OS TELEMETRY</span>
+                </header>
+                <div class="grid grid-cols-2 gap-gutter-md">
+                  <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Used RAM</span>
+                    <span id="ov-ram-used" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">2.84 GB</span>
+                  </div>
+                  <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Available</span>
+                    <span id="ov-ram-avail" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-secondary tabular-nums">5.16 GB</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-body-sm">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Swap (zram0)</span>
+                  <span id="ov-swap" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">0.00 / 2.00 GB</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Center Column: Interactive Physical Edge Device Twin Schematic -->
+            <article class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <div>
+                  <h2 id="ov-board-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Raspberry Pi 5 · Hardware Explorer</h2>
+                  <p id="ov-board-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">BCM2712 ARM64 · Click any subsystem to inspect</p>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">INTERACTIVE</span>
+              </header>
+
+              <div class="w-full py-gutter-sm flex items-center justify-center">
+                <svg viewBox="0 0 340 250" class="w-full h-auto" role="img" aria-label="Interactive Edge Device Hardware Explorer">
+                  <rect x="25" y="20" width="290" height="200" rx="8" fill="#18211C" stroke="#A3B86A" stroke-width="1.5"></rect>
+                  <rect x="45" y="30" width="180" height="14" rx="2" fill="#111815" stroke="#414845" stroke-width="1"></rect>
+                  <text x="52" y="40" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">40-PIN GPIO · I2C / SPI · PWM FAN</text>
+
+                  <!-- Clickable CPU/SoC -->
+                  <g class="cursor-pointer" onclick="switchTwinTabById(&#39;cpu&#39;)">
+                    <rect x="115" y="78" width="76" height="76" rx="4" fill="#111815" stroke="#43C98B" stroke-width="1.75"></rect>
+                    <text id="svg-soc-name" x="124" y="106" fill="#E8EEE9" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11">BCM2712</text>
+                    <text id="svg-cpu-pct" x="124" y="122" fill="#43C98B" font-family="JetBrains Mono, monospace" font-size="10">42.6% CPU</text>
+                    <text id="svg-temp" x="124" y="138" fill="#E9AD48" font-family="JetBrains Mono, monospace" font-size="10">61.2 °C</text>
+                  </g>
+
+                  <!-- Clickable RAM -->
+                  <g class="cursor-pointer" onclick="switchTwinTabById(&#39;memory&#39;)">
+                    <rect x="206" y="88" width="44" height="56" rx="3" fill="#111815" stroke="#A3B86A" stroke-width="1.25"></rect>
+                    <text id="svg-ram-cap" x="211" y="112" fill="#E8EEE9" font-family="JetBrains Mono, monospace" font-size="9">8GB</text>
+                    <text id="svg-ram-pct" x="211" y="126" fill="#A3B86A" font-family="JetBrains Mono, monospace" font-size="9">35.5%</text>
+                  </g>
+
+                  <!-- Clickable Storage -->
+                  <g class="cursor-pointer" onclick="switchTwinTabById(&#39;storage&#39;)">
+                    <rect x="42" y="92" width="54" height="48" rx="3" fill="#111815" stroke="#414845" stroke-width="1"></rect>
+                    <text x="48" y="114" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">NVMe</text>
+                    <text x="48" y="128" fill="#E8EEE9" font-family="JetBrains Mono, monospace" font-size="9">12.4 MB/s</text>
+                  </g>
+
+                  <!-- Clickable Network -->
+                  <g class="cursor-pointer" onclick="switchTwinTabById(&#39;network&#39;)">
+                    <rect x="266" y="68" width="40" height="42" rx="2" fill="#111815" stroke="#43C98B" stroke-width="1"></rect>
+                    <text x="272" y="93" fill="#43C98B" font-family="JetBrains Mono, monospace" font-size="9">ETH0</text>
+                    <rect x="266" y="122" width="40" height="42" rx="2" fill="#111815" stroke="#414845" stroke-width="1"></rect>
+                    <text x="272" y="147" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">WLAN0</text>
+                  </g>
+
+                  <!-- Clickable Inference Process -->
+                  <g class="cursor-pointer" onclick="switchTwinTabById(&#39;processes&#39;)">
+                    <rect x="42" y="172" width="256" height="34" rx="4" fill="#283500" stroke="#A3B86A" stroke-width="1"></rect>
+                    <text x="52" y="193" fill="#D5EC98" font-family="JetBrains Mono, monospace" font-size="10">INFERENCE: sage-cnn-int8-pc · 11.4 ms</text>
+                  </g>
+                </svg>
+              </div>
+
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+                <span id="ov-kernel" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">KERNEL: 6.6.51-rpi-v8</span>
+                <span id="ov-headroom" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">HEADROOM: 57.4%</span>
+              </footer>
+            </article>
+
+            <!-- Right Column: Thermal, Throttling, Disk & Network -->
+            <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+              <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Thermal &amp; Throttling Flags</h2>
+                  <span id="twin-temp-prov" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">MEASURED</span>
+                </header>
+                <div class="flex items-baseline justify-between">
+                  <span id="twin-temp-val" data-design-text-token="mono-xl" class="font-mono text-mono-xl text-on-surface tabular-nums">61.2 °C</span>
+                  <span id="twin-temp-state" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">THERMAL OK (&lt;75 °C)</span>
+                </div>
+                <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-sm flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">vcgencmd get_throttled</span>
+                  <span id="twin-throttle-flag" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">0x00000 · NONE</span>
+                </div>
+              </article>
+
+              <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Storage &amp; Network I/O</h2>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">OS TELEMETRY</span>
+                </header>
+                <div class="grid grid-cols-2 gap-gutter-md">
+                  <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">NVMe R / W</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">12.4 / 4.8 MB/s</span>
+                  </div>
+                  <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Eth0 Rx / Tx</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">1.8 / 0.4 Mbps</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 2: CPU TOPOLOGY & ARCHITECTURE -->
+        <div id="panel-cpu" class="twin-panel hidden flex-col gap-gutter-xl">
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <article class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">CPU Topology &amp; ISA</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">MEASURED · lscpu</span>
+              </header>
+              <dl id="cpu-spec-list" class="grid grid-cols-2 gap-gutter-sm"></dl>
+            </article>
+
+            <article class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                <div>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Interactive CPU Topology Diagram</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Physical cores mapped to logical CPUs and shared cache domains (no 1:1 assumption)</p>
+                </div>
+                <span id="topo-smt-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">SMT: DISABLED</span>
+              </header>
+              <div id="cpu-topology-diagram" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"></div>
+              <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" id="topo-cache-summary" class="font-mono text-mono-sm text-on-surface-variant">L1d 256 KB · L1i 256 KB · L2 2 MB · L3 2 MB Shared</span>
+                <span data-design-text-token="mono-sm" id="topo-numa-summary" class="font-mono text-mono-sm text-primary">NUMA Nodes: 1 (node0: CPUs 0–3)</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- CPU Scheduling & Pressure -->
+          <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">CPU Scheduling &amp; Pressure Stall Information (PSI)</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Run queue, context-switch rate, interrupts, and kernel PSI counters</p>
+              </div>
+              <div class="flex items-center gap-gutter-xs bg-surface-container-high border border-outline-variant rounded p-gutter-xs">
+                <button type="button" onclick="setCpuInterval(&#39;10s&#39;, this)" class="cpu-int-btn px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm bg-primary text-on-primary">10s</button>
+                <button type="button" onclick="setCpuInterval(&#39;1m&#39;, this)" class="cpu-int-btn px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">1m</button>
+                <button type="button" onclick="setCpuInterval(&#39;5m&#39;, this)" class="cpu-int-btn px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">5m</button>
+                <button type="button" onclick="setCpuInterval(&#39;15m&#39;, this)" class="cpu-int-btn px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">15m</button>
+                <button type="button" onclick="setCpuInterval(&#39;1h&#39;, this)" class="cpu-int-btn px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm text-on-surface-variant hover:text-on-surface">1h</button>
+              </div>
+            </header>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+              <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Load Avg (1/5/15m)</span>
+                <span id="psi-load" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">1.42 / 1.18 / 0.94</span>
+              </div>
+              <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Run Queue</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">3 runnable / 184 total</span>
+              </div>
+              <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Ctx Switches / s</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">14,820 /s</span>
+              </div>
+              <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Interrupts / s</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">6,410 /s</span>
+              </div>
+              <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">CPU PSI (some avg10)</span>
+                <span id="psi-some" data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary tabular-nums">1.84%</span>
+              </div>
+              <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">SAGE CPU Time</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">26.3% total</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 3: INDIVIDUAL LOGICAL CPUS & THREAD INTELLIGENCE -->
+        <div id="panel-cores" class="twin-panel hidden flex-col gap-gutter-xl">
+          <section class="flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Individual Logical CPU Tiles (Dynamic Topology)</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Separate live tile for every detected logical CPU with user/sys/idle/iowait/irq/softirq/nice, governor, and frequency bounds</p>
+              </div>
+              <span id="logical-count-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">4 LOGICAL CPUs DETECTED · MEASURED</span>
+            </header>
+            <div id="logical-cpu-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-lg"></div>
+          </section>
+
+          <!-- Core Activity Heatmap -->
+          <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Logical CPU Activity Heatmap (Last 16 Samples)</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Per-logical-CPU utilization density over time</p>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">UNIT: % UTILIZATION</span>
+            </header>
+            <div id="core-heatmap" class="flex flex-col gap-gutter-xs overflow-x-auto"></div>
+          </section>
+
+          <!-- Thread-Level Intelligence -->
+          <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Software Thread Intelligence (/proc/[pid]/task)</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Software execution threads (TIDs) scheduled onto hardware logical CPUs — never labeled as hardware cores</p>
+              </div>
+              <select id="thread-proc-select" onchange="renderThreadTable(this.value)" aria-label="Select process for thread inspection" class="bg-surface-container-high border border-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+                <option value="4102">PID 4102 · sage-inference-svc (6 threads)</option>
+                <option value="4118">PID 4118 · sage-adaptive-ctrl (3 threads)</option>
+                <option value="4290">PID 4290 · workload-matrix-op (4 threads)</option>
+              </select>
+            </header>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-high border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant uppercase">TID</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant uppercase">Thread Name</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant uppercase">State</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant uppercase">CPU %</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant uppercase">Affinity Mask</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant uppercase">Last CPU</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant uppercase">Policy / Prio</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant uppercase">Ctx Switches</th>
+                  </tr>
+                </thead>
+                <tbody id="thread-table-body" class="divide-y divide-outline-variant"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 4: MEMORY INTELLIGENCE -->
+        <div id="panel-memory" class="twin-panel hidden flex-col gap-gutter-xl">
+          <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Physical RAM &amp; Swap Composition (/proc/meminfo)</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Hardware capacity vs. kernel page cache, buffers, shared, active/inactive, and zram swap</p>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">OS TELEMETRY · MEASURED</span>
+            </header>
+
+            <!-- Stacked Memory Bar -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="h-6 bg-surface-container-high border border-outline-variant rounded overflow-hidden flex">
+                <div class="h-full bg-primary" style="width: 35.5%;" title="Used Anonymous: 2.84 GB"></div>
+                <div class="h-full bg-secondary" style="width: 22.0%;" title="Page Cache: 1.76 GB"></div>
+                <div class="h-full bg-warning" style="width: 4.5%;" title="Buffers + Shmem: 0.36 GB"></div>
+              </div>
+              <div class="flex flex-wrap gap-gutter-lg font-mono text-mono-sm text-on-surface-variant">
+                <span><strong class="text-primary">■</strong> Active Anon: 2.84 GB</span>
+                <span><strong class="text-secondary">■</strong> Cached: 1.76 GB</span>
+                <span><strong class="text-warning">■</strong> Buffers/Shmem: 0.36 GB</span>
+                <span><strong class="text-on-surface">□</strong> Free: 3.04 GB (Available: 5.16 GB)</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md">
+              <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-on-surface-variant uppercase">Total Physical</span><span class="font-mono text-mono-md text-on-surface tabular-nums">8.00 GB</span></div>
+              <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-on-surface-variant uppercase">Active / Inactive</span><span class="font-mono text-mono-md text-on-surface tabular-nums">2.42 / 1.18 GB</span></div>
+              <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-on-surface-variant uppercase">Swap In / Out</span><span class="font-mono text-mono-md text-secondary tabular-nums">0 / 0 pages/s</span></div>
+              <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-on-surface-variant uppercase">Memory PSI (some)</span><span class="font-mono text-mono-md text-secondary tabular-nums">0.12%</span></div>
+              <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs"><span class="font-label text-label-sm text-on-surface-variant uppercase">OOM Kill Events</span><span class="font-mono text-mono-md text-on-surface tabular-nums">0</span></div>
+            </div>
+          </section>
+
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+            <article class="lg:col-span-8 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Process-Level Memory Footprint (/proc/[pid]/smaps_rollup)</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">RSS · VMS · PSS · USS</span>
+              </header>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface-container-high border-b border-outline-variant">
+                    <tr>
+                      <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">PID</th>
+                      <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Process</th>
+                      <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">RSS</th>
+                      <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">VMS</th>
+                      <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">PSS</th>
+                      <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">USS</th>
+                      <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Mem %</th>
+                      <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Growth</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant font-mono text-mono-sm">
+                    <tr><td class="px-gutter-sm py-gutter-xs text-on-surface-variant">4290</td><td class="px-gutter-sm py-gutter-xs text-warning">workload-matrix-op</td><td class="px-gutter-sm py-gutter-xs">680 MB</td><td class="px-gutter-sm py-gutter-xs">1.42 GB</td><td class="px-gutter-sm py-gutter-xs">658 MB</td><td class="px-gutter-sm py-gutter-xs">642 MB</td><td class="px-gutter-sm py-gutter-xs">8.5%</td><td class="px-gutter-sm py-gutter-xs text-warning">+14 MB/m</td></tr>
+                    <tr><td class="px-gutter-sm py-gutter-xs text-on-surface-variant">4102</td><td class="px-gutter-sm py-gutter-xs text-primary">sage-inference-svc</td><td class="px-gutter-sm py-gutter-xs">412 MB</td><td class="px-gutter-sm py-gutter-xs">1.18 GB</td><td class="px-gutter-sm py-gutter-xs">388 MB</td><td class="px-gutter-sm py-gutter-xs">374 MB</td><td class="px-gutter-sm py-gutter-xs">5.2%</td><td class="px-gutter-sm py-gutter-xs text-secondary">+0.2 MB/m</td></tr>
+                    <tr><td class="px-gutter-sm py-gutter-xs text-on-surface-variant">4118</td><td class="px-gutter-sm py-gutter-xs">sage-adaptive-ctrl</td><td class="px-gutter-sm py-gutter-xs">96 MB</td><td class="px-gutter-sm py-gutter-xs">340 MB</td><td class="px-gutter-sm py-gutter-xs">84 MB</td><td class="px-gutter-sm py-gutter-xs">79 MB</td><td class="px-gutter-sm py-gutter-xs">1.2%</td><td class="px-gutter-sm py-gutter-xs text-secondary">0.0 MB/m</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">cgroup v2 Limits</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">SW ENFORCED</span>
+              </header>
+              <div class="flex flex-col gap-gutter-sm font-mono text-mono-sm">
+                <div class="flex justify-between"><span class="text-on-surface-variant">Slice</span><span class="text-on-surface">/sage-edge.slice</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">memory.max</span><span class="text-primary">4.00 GB (vs 8 GB HW)</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">memory.current</span><span class="text-on-surface">1.19 GB</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">cpu.max quota</span><span class="text-on-surface">300000 100000 (3.0 CPUs)</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">nr_throttled</span><span class="text-secondary">0</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">oom_kill</span><span class="text-secondary">0</span></div>
+              </div>
+            </article>
+          </section>
+        </div>
+
+        <!-- TAB 5: THERMAL & POWER INTELLIGENCE -->
+        <div id="panel-thermal" class="twin-panel hidden flex-col gap-gutter-xl">
+          <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+            <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex justify-between"><span class="font-label text-label-sm text-on-surface-variant uppercase">CPU / SoC (thermal_zone0)</span><span class="font-mono text-mono-sm text-secondary">MEASURED</span></div>
+              <span class="font-mono text-mono-xl text-on-surface tabular-nums">61.2 °C</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">Warn 75°C · Crit 85°C</span>
+            </article>
+            <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex justify-between"><span class="font-label text-label-sm text-on-surface-variant uppercase">NVMe Controller</span><span class="font-mono text-mono-sm text-secondary">MEASURED</span></div>
+              <span class="font-mono text-mono-xl text-on-surface tabular-nums">44.0 °C</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">Warn 70°C · Crit 80°C</span>
+            </article>
+            <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex justify-between"><span class="font-label text-label-sm text-on-surface-variant uppercase">Board / Ambient</span><span class="font-mono text-mono-sm text-on-surface-variant">UNAVAILABLE</span></div>
+              <span class="font-mono text-mono-xl text-on-surface-variant tabular-nums">--.- °C</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">No I2C board sensor exposed</span>
+            </article>
+            <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex justify-between"><span class="font-label text-label-sm text-on-surface-variant uppercase">Cooling Fan (pwm1)</span><span class="font-mono text-mono-sm text-secondary">MEASURED</span></div>
+              <span class="font-mono text-mono-xl text-primary tabular-nums">3,420 RPM</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">Active PWM · 42% duty</span>
+            </article>
+          </section>
+
+          <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+            <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex justify-between border-b border-outline-variant pb-gutter-sm">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Hardware Throttle &amp; Frequency Reduction</h2>
+                <span class="font-mono text-mono-sm text-secondary">MEASURED · vcgencmd</span>
+              </header>
+              <div class="flex flex-col gap-gutter-sm font-mono text-mono-sm">
+                <div class="flex justify-between"><span class="text-on-surface-variant">get_throttled register</span><span class="text-secondary">0x00000 (Clear)</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">Under-voltage detected</span><span class="text-secondary">FALSE</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">ARM frequency capped</span><span class="text-secondary">FALSE (2400 / 2400 MHz)</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">Soft temperature limit</span><span class="text-secondary">FALSE</span></div>
+              </div>
+            </article>
+            <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex justify-between border-b border-outline-variant pb-gutter-sm">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">PMIC Voltage, Current &amp; Power Provenance</h2>
+                <span class="font-mono text-mono-sm text-warning">MIXED PROVENANCE</span>
+              </header>
+              <div class="flex flex-col gap-gutter-sm font-mono text-mono-sm">
+                <div class="flex justify-between"><span class="text-on-surface-variant">VDD_CORE Voltage (PMIC)</span><span class="text-secondary">0.876 V [MEASURED]</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">VDD_CORE Current (PMIC)</span><span class="text-secondary">4.12 A [MEASURED]</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">Board Total Power</span><span class="text-warning">6.84 W [ESTIMATED · PMIC + 5V rail model]</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">External INA219 Shunt</span><span class="text-on-surface-variant">UNAVAILABLE (Not attached)</span></div>
+              </div>
+            </article>
+          </section>
+        </div>
+
+        <!-- TAB 6: STORAGE & DISK INTELLIGENCE -->
+        <div id="panel-storage" class="twin-panel hidden flex-col gap-gutter-xl">
+          <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Block Devices &amp; I/O Throughput (/proc/diskstats)</h2>
+              <span class="font-mono text-mono-sm text-secondary">OS TELEMETRY · MEASURED</span>
+            </header>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-high border-b border-outline-variant">
+                  <tr>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Device</th>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Type / FS</th>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Mount</th>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Used / Cap</th>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">R / W Rate</th>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">R / W IOPS</th>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Queue</th>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Temp</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant font-mono text-mono-sm">
+                  <tr><td class="px-gutter-sm py-gutter-xs text-primary">/dev/nvme0n1p2</td><td class="px-gutter-sm py-gutter-xs">NVMe · ext4</td><td class="px-gutter-sm py-gutter-xs">/</td><td class="px-gutter-sm py-gutter-xs">64.2 / 256 GB</td><td class="px-gutter-sm py-gutter-xs">12.4 / 4.8 MB/s</td><td class="px-gutter-sm py-gutter-xs">310 / 94</td><td class="px-gutter-sm py-gutter-xs">2</td><td class="px-gutter-sm py-gutter-xs text-secondary">44.0 °C</td></tr>
+                  <tr><td class="px-gutter-sm py-gutter-xs">/dev/mmcblk0p1</td><td class="px-gutter-sm py-gutter-xs">SD · vfat</td><td class="px-gutter-sm py-gutter-xs">/boot/firmware</td><td class="px-gutter-sm py-gutter-xs">142 / 512 MB</td><td class="px-gutter-sm py-gutter-xs">0.0 / 0.0 MB/s</td><td class="px-gutter-sm py-gutter-xs">0 / 0</td><td class="px-gutter-sm py-gutter-xs">0</td><td class="px-gutter-sm py-gutter-xs text-on-surface-variant">UNAVAILABLE</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="flex flex-wrap justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant font-mono text-mono-sm text-on-surface-variant">
+              <span>Benchmark Logs &amp; Evidence Artifacts: <strong class="text-on-surface">1.84 GB</strong> (/var/lib/sage/evidence)</span>
+              <span>Global I/O Wait: <strong class="text-secondary">0.4%</strong></span>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 7: NETWORK INTELLIGENCE -->
+        <div id="panel-network" class="twin-panel hidden flex-col gap-gutter-xl">
+          <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Network Interfaces &amp; Throughput (/proc/net/dev)</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Interface state, packet counters, drops/errors, and privacy-masked addressing</p>
+              </div>
+              <button type="button" onclick="toggleNetPrivacy()" id="net-privacy-btn" class="px-gutter-md py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface hover:border-primary">Mask Sensitive IPs/MACs: ON</button>
+            </header>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-high border-b border-outline-variant">
+                  <tr>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Interface</th>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Type / Link</th>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">MAC</th>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">IPv4</th>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Rx / Tx Rate</th>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Total Rx / Tx</th>
+                    <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Drops / Err</th>
+                  </tr>
+                </thead>
+                <tbody id="net-table-body" class="divide-y divide-outline-variant font-mono text-mono-sm"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 8: PROCESSES SUMMARY -->
+        <div id="panel-processes" class="twin-panel hidden flex-col gap-gutter-xl">
+          <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Active Edge Processes</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Open Live Task Manager for full thread inspection, affinity masks, and safe workload controls</p>
+              </div>
+              <a href="../live-task-manager/LiveTaskManager.html" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md">Open Live Task Manager →</a>
+            </header>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-high border-b border-outline-variant">
+                  <tr>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant uppercase">PID</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant uppercase">Process</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant uppercase">Threads</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant uppercase">CPU</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant uppercase">RSS</th>
+                    <th class="px-gutter-md py-gutter-sm font-label text-label-md text-on-surface-variant uppercase">State</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant font-mono text-mono-sm">
+                  <tr><td class="px-gutter-md py-gutter-sm text-on-surface-variant">4102</td><td class="px-gutter-md py-gutter-sm text-primary">sage-inference-svc</td><td class="px-gutter-md py-gutter-sm">6</td><td class="px-gutter-md py-gutter-sm">24.2%</td><td class="px-gutter-md py-gutter-sm">412 MB</td><td class="px-gutter-md py-gutter-sm text-secondary">RUNNING</td></tr>
+                  <tr><td class="px-gutter-md py-gutter-sm text-on-surface-variant">4118</td><td class="px-gutter-md py-gutter-sm">sage-adaptive-ctrl</td><td class="px-gutter-md py-gutter-sm">3</td><td class="px-gutter-md py-gutter-sm">2.1%</td><td class="px-gutter-md py-gutter-sm">96 MB</td><td class="px-gutter-md py-gutter-sm text-secondary">OBSERVING</td></tr>
+                  <tr><td class="px-gutter-md py-gutter-sm text-on-surface-variant">4290</td><td class="px-gutter-md py-gutter-sm">workload-matrix-op</td><td class="px-gutter-md py-gutter-sm">4</td><td class="px-gutter-md py-gutter-sm text-warning">14.1%</td><td class="px-gutter-md py-gutter-sm">680 MB</td><td class="px-gutter-md py-gutter-sm text-warning">BOUNDED</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- TAB 9: HARDWARE INFORMATION -->
+        <div id="panel-hwinfo" class="twin-panel hidden flex-col gap-gutter-xl">
+          <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">System &amp; Kernel Inventory (system_info)</h2>
+              <span class="font-mono text-mono-sm text-secondary">MEASURED · uname / sysfs</span>
+            </header>
+            <dl id="hwinfo-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md font-mono text-mono-sm"></dl>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" role="status" class="fixed bottom-gutter-lg right-gutter-lg z-50 bg-surface-container-highest border border-primary rounded-md px-gutter-lg py-gutter-md flex items-center gap-gutter-sm hidden">
+    <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">info</span>
+    <span id="toast-msg" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Ready</span>
+  </div>
+
+  <script>
+    const HOSTS = {
+      pi: {
+        nodeBadge: 'NODE: RPI5-EDGE-01 · 4P / 4L',
+        boardTitle: 'Raspberry Pi 5 · Hardware Explorer',
+        boardSub: 'BCM2712 ARM64 · 8 GB LPDDR4X · 4 Physical / 4 Logical',
+        socName: 'BCM2712',
+        cpuPct: '42.6%',
+        ramUsed: '2.84 GB',
+        ramAvail: '5.16 GB',
+        ramPct: '35.5%',
+        ramCap: '8GB',
+        freq: '2.40 GHz',
+        load: 'LOAD: 1.42 · 1.18 · 0.94',
+        kernel: 'KERNEL: 6.6.51-rpi-v8',
+        headroom: 'HEADROOM: 57.4%',
+        smt: 'SMT: NOT APPLICABLE (1 thread/core)',
+        cache: 'L1d 256 KB (4×64KB) · L1i 256 KB (4×64KB) · L2 2 MB (4×512KB) · L3 2 MB Shared',
+        numa: 'NUMA Nodes: 1 (node0: CPUs 0–3)',
+        specs: [
+          ['Manufacturer', 'ARM Holdings / Broadcom'],
+          ['Processor', 'Cortex-A76 (BCM2712)'],
+          ['Architecture', 'aarch64 (ARMv8.2-A)'],
+          ['ISA Extensions', 'NEON, FP16, DotProd, AES'],
+          ['Physical Cores', '4'],
+          ['Logical CPUs', '4'],
+          ['OS / Kernel', 'Debian 12 · 6.6.51-rpi-v8'],
+          ['Package', '1 Socket · SoC']
+        ],
+        physicalCores: [
+          { core: 'Physical Core 0', logical: [0], role: 'Cortex-A76' },
+          { core: 'Physical Core 1', logical: [1], role: 'Cortex-A76' },
+          { core: 'Physical Core 2', logical: [2], role: 'Cortex-A76' },
+          { core: 'Physical Core 3', logical: [3], role: 'Cortex-A76' }
+        ],
+        logicalCpus: [
+          { id: 0, phys: 0, util: 58.2, usr: 44.1, sys: 10.2, idle: 41.8, iow: 1.4, irq: 0.8, sirq: 1.7, nice: 0.0, freq: '2400 MHz', min: '1500', max: '2400', gov: 'schedutil', ctx: '4,120/s', intr: '2,140/s', temp: '61.2 °C (SoC)' },
+          { id: 1, phys: 1, util: 44.1, usr: 32.8, sys: 8.4, idle: 55.9, iow: 0.9, irq: 0.5, sirq: 1.5, nice: 0.0, freq: '2400 MHz', min: '1500', max: '2400', gov: 'schedutil', ctx: '3,680/s', intr: '1,620/s', temp: 'UNAVAILABLE' },
+          { id: 2, phys: 2, util: 36.4, usr: 27.1, sys: 7.2, idle: 63.6, iow: 0.6, irq: 0.4, sirq: 1.1, nice: 0.0, freq: '2200 MHz', min: '1500', max: '2400', gov: 'schedutil', ctx: '3,410/s', intr: '1,410/s', temp: 'UNAVAILABLE' },
+          { id: 3, phys: 3, util: 31.7, usr: 23.4, sys: 6.5, idle: 68.3, iow: 0.5, irq: 0.3, sirq: 1.0, nice: 0.0, freq: '1800 MHz', min: '1500', max: '2400', gov: 'schedutil', ctx: '3,610/s', intr: '1,240/s', temp: 'UNAVAILABLE' }
+        ]
+      },
+      win: {
+        nodeBadge: 'NODE: WIN11-WS-01 · 6P / 12L',
+        boardTitle: 'Windows 11 Workstation · Hardware Explorer',
+        boardSub: 'x86_64 · 32 GB DDR5 · 6 Physical / 12 Logical (SMT ON)',
+        socName: 'x86_64',
+        cpuPct: '24.8%',
+        ramUsed: '11.4 GB',
+        ramAvail: '20.6 GB',
+        ramPct: '35.6%',
+        ramCap: '32GB',
+        freq: '4.20 GHz',
+        load: 'QUEUE: 2 runnable',
+        kernel: 'OS: Windows 11 24H2',
+        headroom: 'HEADROOM: 75.2%',
+        smt: 'SMT: ACTIVE (2 logical CPUs / physical core)',
+        cache: 'L1d 288 KB · L1i 192 KB · L2 7.5 MB · L3 18 MB SmartCache',
+        numa: 'NUMA Nodes: 1 (node0: CPUs 0–11)',
+        specs: [
+          ['Manufacturer', 'Intel Corporation'],
+          ['Processor', 'Core i5-13600H (Sample)'],
+          ['Architecture', 'x86_64 (64-bit)'],
+          ['ISA Extensions', 'AVX2, FMA, VNNI, AES-NI'],
+          ['Physical Cores', '6 (Sampled P-Core Group)'],
+          ['Logical CPUs', '12 (SMT Active)'],
+          ['OS / Kernel', 'Windows 11 · NT 10.0.26100'],
+          ['Package', '1 Socket']
+        ],
+        physicalCores: [
+          { core: 'Physical Core 0', logical: [0, 1], role: 'SMT Pair' },
+          { core: 'Physical Core 1', logical: [2, 3], role: 'SMT Pair' },
+          { core: 'Physical Core 2', logical: [4, 5], role: 'SMT Pair' },
+          { core: 'Physical Core 3', logical: [6, 7], role: 'SMT Pair' }
+        ],
+        logicalCpus: [
+          { id: 0, phys: 0, util: 38.4, usr: 29.1, sys: 7.2, idle: 61.6, iow: 0.4, irq: 0.5, sirq: 1.2, nice: 0.0, freq: '4200 MHz', min: '800', max: '4700', gov: 'Balanced', ctx: '9,410/s', intr: '3,110/s', temp: 'UNAVAILABLE' },
+          { id: 1, phys: 0, util: 22.1, usr: 16.4, sys: 4.5, idle: 77.9, iow: 0.2, irq: 0.3, sirq: 0.7, nice: 0.0, freq: '4200 MHz', min: '800', max: '4700', gov: 'Balanced', ctx: '6,120/s', intr: '1,840/s', temp: 'UNAVAILABLE' },
+          { id: 2, phys: 1, util: 31.0, usr: 24.0, sys: 5.2, idle: 69.0, iow: 0.3, irq: 0.4, sirq: 1.1, nice: 0.0, freq: '4000 MHz', min: '800', max: '4700', gov: 'Balanced', ctx: '7,200/s', intr: '2,100/s', temp: 'UNAVAILABLE' },
+          { id: 3, phys: 1, util: 18.6, usr: 13.8, sys: 3.8, idle: 81.4, iow: 0.1, irq: 0.2, sirq: 0.7, nice: 0.0, freq: '4000 MHz', min: '800', max: '4700', gov: 'Balanced', ctx: '4,890/s', intr: '1,420/s', temp: 'UNAVAILABLE' }
+        ]
+      }
+    };
+
+    const THREADS_BY_PID = {
+      '4102': [
+        { tid: 4102, name: 'sage-main-loop', state: 'S (Sleeping)', cpu: '1.2%', aff: '0x0F (0-3)', last: 'CPU 0', pol: 'SCHED_OTHER / 0', ctx: '420/s' },
+        { tid: 4104, name: 'ort-intra-0', state: 'R (Running)', cpu: '8.4%', aff: '0x03 (0-1)', last: 'CPU 0', pol: 'SCHED_OTHER / -5', ctx: '1,840/s' },
+        { tid: 4105, name: 'ort-intra-1', state: 'R (Running)', cpu: '7.9%', aff: '0x03 (0-1)', last: 'CPU 1', pol: 'SCHED_OTHER / -5', ctx: '1,790/s' },
+        { tid: 4106, name: 'ort-intra-2', state: 'S (Sleeping)', cpu: '4.1%', aff: '0x0C (2-3)', last: 'CPU 2', pol: 'SCHED_OTHER / -5', ctx: '920/s' },
+        { tid: 4107, name: 'frame-ingest', state: 'S (Sleeping)', cpu: '2.1%', aff: '0x0F (0-3)', last: 'CPU 3', pol: 'SCHED_OTHER / 0', ctx: '610/s' },
+        { tid: 4108, name: 'telemetry-emit', state: 'S (Sleeping)', cpu: '0.5%', aff: '0x08 (3)', last: 'CPU 3', pol: 'SCHED_OTHER / 0', ctx: '110/s' }
+      ],
+      '4118': [
+        { tid: 4118, name: 'ctrl-arbiter', state: 'S (Sleeping)', cpu: '1.1%', aff: '0x0F (0-3)', last: 'CPU 2', pol: 'SCHED_OTHER / -10', ctx: '210/s' },
+        { tid: 4119, name: 'psi-watcher', state: 'S (Sleeping)', cpu: '0.6%', aff: '0x0F (0-3)', last: 'CPU 1', pol: 'SCHED_OTHER / 0', ctx: '140/s' },
+        { tid: 4120, name: 'evidence-sync', state: 'S (Sleeping)', cpu: '0.4%', aff: '0x0F (0-3)', last: 'CPU 3', pol: 'SCHED_OTHER / 0', ctx: '65/s' }
+      ],
+      '4290': [
+        { tid: 4290, name: 'matmul-worker-0', state: 'R (Running)', cpu: '5.2%', aff: '0x0C (2-3)', last: 'CPU 2', pol: 'SCHED_OTHER / +5', ctx: '1,120/s' },
+        { tid: 4291, name: 'matmul-worker-1', state: 'R (Running)', cpu: '4.9%', aff: '0x0C (2-3)', last: 'CPU 3', pol: 'SCHED_OTHER / +5', ctx: '1,080/s' },
+        { tid: 4292, name: 'mem-allocator', state: 'S (Sleeping)', cpu: '2.4%', aff: '0x0F (0-3)', last: 'CPU 1', pol: 'SCHED_OTHER / +5', ctx: '410/s' },
+        { tid: 4293, name: 'ipc-heartbeat', state: 'S (Sleeping)', cpu: '1.6%', aff: '0x0F (0-3)', last: 'CPU 0', pol: 'SCHED_OTHER / +5', ctx: '190/s' }
+      ]
+    };
+
+    let currentHost = 'pi';
+    let netPrivacy = true;
+    let sidebarCollapsed = false;
+    let monitoringActive = true;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function switchTwinTab(tab, btn) {
+      document.querySelectorAll('.twin-tab').forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary');
+        b.classList.add('text-on-surface-variant');
+      });
+      btn.classList.add('bg-primary', 'text-on-primary');
+      btn.classList.remove('text-on-surface-variant');
+      document.querySelectorAll('.twin-panel').forEach(p => { p.classList.add('hidden'); p.classList.remove('flex'); });
+      const active = document.getElementById('panel-' + tab);
+      if (active) { active.classList.remove('hidden'); active.classList.add('flex'); }
+    }
+
+    function switchTwinTabById(tab) {
+      const btn = document.querySelector(`.twin-tab[data-tab="${tab}"]`);
+      if (btn) switchTwinTab(tab, btn);
+    }
+
+    function setCpuInterval(iv, btn) {
+      document.querySelectorAll('.cpu-int-btn').forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary');
+        b.classList.add('text-on-surface-variant');
+      });
+      btn.classList.add('bg-primary', 'text-on-primary');
+      btn.classList.remove('text-on-surface-variant');
+      showToast('CPU scheduling history window: ' + iv);
+    }
+
+    function renderHost(key) {
+      const h = HOSTS[key];
+      document.getElementById('twin-node-badge').textContent = h.nodeBadge;
+      document.getElementById('ov-board-title').textContent = h.boardTitle;
+      document.getElementById('ov-board-sub').textContent = h.boardSub;
+      document.getElementById('svg-soc-name').textContent = h.socName;
+      document.getElementById('svg-cpu-pct').textContent = h.cpuPct + ' CPU';
+      document.getElementById('svg-ram-cap').textContent = h.ramCap;
+      document.getElementById('svg-ram-pct').textContent = h.ramPct;
+      document.getElementById('ov-freq').textContent = h.freq;
+      document.getElementById('ov-load').textContent = h.load;
+      document.getElementById('ov-ram-used').textContent = h.ramUsed;
+      document.getElementById('ov-ram-avail').textContent = h.ramAvail;
+      document.getElementById('ov-kernel').textContent = h.kernel;
+      document.getElementById('ov-headroom').textContent = h.headroom;
+      document.getElementById('top-cpu').textContent = h.cpuPct;
+      document.getElementById('top-ram').textContent = h.ramUsed;
+
+      // Overview bars
+      document.getElementById('ov-core-bars').innerHTML = h.logicalCpus.map(c => `
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-on-surface-variant w-16">CPU ${c.id}</span>
+          <div class="flex-1 h-2 bg-surface-container-high border border-outline-variant rounded-full overflow-hidden"><div class="h-full ${c.util > 50 ? 'bg-primary' : 'bg-secondary'}" style="width:${c.util}%"></div></div>
+          <span class="font-mono text-mono-sm text-on-surface tabular-nums w-14 text-right">${c.util.toFixed(1)}%</span>
+        </div>
+      `).join('');
+
+      // CPU Tab specs & topology
+      document.getElementById('cpu-spec-list').innerHTML = h.specs.map(([k, v]) => `
+        <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-sm text-on-surface-variant uppercase">${k}</dt>
+          <dd class="font-mono text-mono-sm text-on-surface">${v}</dd>
+        </div>
+      `).join('');
+      document.getElementById('topo-smt-badge').textContent = h.smt;
+      document.getElementById('topo-cache-summary').textContent = h.cache;
+      document.getElementById('topo-numa-summary').textContent = h.numa;
+      document.getElementById('cpu-topology-diagram').innerHTML = h.physicalCores.map(pc => `
+        <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-headline-sm text-on-surface">${pc.core}</span>
+            <span class="font-mono text-mono-sm text-primary">${pc.role}</span>
+          </div>
+          <div class="grid grid-cols-${pc.logical.length} gap-gutter-xs">
+            ${pc.logical.map(lid => {
+              const lc = h.logicalCpus.find(x => x.id === lid) || { id: lid, util: 20, freq: h.freq };
+              return `<div class="bg-surface-container border border-primary/50 rounded-sm p-gutter-xs flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-secondary">Logical CPU ${lc.id}</span>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">${lc.util}% · ${lc.freq}</span>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      // Logical CPU Tiles
+      document.getElementById('logical-count-badge').textContent = `${h.logicalCpus.length} LOGICAL CPUs DISPLAYED · MEASURED`;
+      document.getElementById('logical-cpu-grid').innerHTML = h.logicalCpus.map(c => `
+        <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-xs">
+            <span class="font-headline text-headline-sm text-on-surface">CPU ${c.id} <span class="font-mono text-mono-sm text-on-surface-variant">(Core ${c.phys})</span></span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums">${c.util.toFixed(1)}%</span>
+          </header>
+          <div class="h-2 bg-surface-container-high rounded-full overflow-hidden"><div class="h-full ${c.util > 50 ? 'bg-primary' : 'bg-secondary'}" style="width:${c.util}%"></div></div>
+          <div class="grid grid-cols-2 gap-gutter-xs font-mono text-mono-sm">
+            <span class="text-on-surface-variant">Freq: <strong class="text-on-surface">${c.freq}</strong></span>
+            <span class="text-on-surface-variant">Gov: <strong class="text-secondary">${c.gov}</strong></span>
+            <span class="text-on-surface-variant">Min/Max: ${c.min}/${c.max}</span>
+            <span class="text-on-surface-variant">Ctx: ${c.ctx}</span>
+            <span class="text-on-surface-variant">Usr/Sys: ${c.usr}/${c.sys}%</span>
+            <span class="text-on-surface-variant">IO/IRQ: ${c.iow}/${c.irq}%</span>
+            <span class="text-on-surface-variant">SoftIRQ: ${c.sirq}%</span>
+            <span class="text-on-surface-variant">Temp: ${c.temp}</span>
+          </div>
+        </article>
+      `).join('');
+
+      // Core Heatmap
+      document.getElementById('core-heatmap').innerHTML = h.logicalCpus.map(c => {
+        const cells = Array.from({length: 16}, (_, i) => {
+          const v = Math.max(8, Math.min(95, Math.round(c.util + ((i * 7 + c.id * 11) % 24) - 12)));
+          const cls = v > 65 ? 'bg-warning text-on-warning' : v > 40 ? 'bg-primary text-on-primary' : 'bg-secondary-container text-on-secondary-container';
+          return `<span class="w-8 h-6 rounded-sm ${cls} flex items-center justify-center font-mono text-mono-sm tabular-nums" title="CPU ${c.id} t-${15-i}: ${v}%">${v}</span>`;
+        }).join('');
+        return `<div class="flex items-center gap-gutter-sm"><span class="font-mono text-mono-sm text-on-surface-variant w-14 shrink-0">CPU ${c.id}</span><div class="flex gap-gutter-xs">${cells}</div></div>`;
+      }).join('');
+
+      // Hardware info
+      document.getElementById('hwinfo-grid').innerHTML = h.specs.map(([k, v]) => `
+        <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <dt class="font-label text-label-sm text-on-surface-variant uppercase">${k}</dt>
+          <dd class="text-on-surface">${v}</dd>
+        </div>
+      `).join('');
+    }
+
+    function renderThreadTable(pid) {
+      const rows = THREADS_BY_PID[pid] || [];
+      document.getElementById('thread-table-body').innerHTML = rows.map(t => `
+        <tr>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums">${t.tid}</td>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-primary">${t.name}</td>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm ${t.state.startsWith('R') ? 'text-secondary' : 'text-on-surface-variant'}">${t.state}</td>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface tabular-nums">${t.cpu}</td>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant">${t.aff}</td>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface">${t.last}</td>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant">${t.pol}</td>
+          <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface tabular-nums">${t.ctx}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderNetTable() {
+      const ifaces = [
+        { name: 'eth0', type: '1000BASE-T · UP', mac: netPrivacy ? 'd8:3a:dd:••:••:4a' : 'd8:3a:dd:91:c2:4a', ip: netPrivacy ? '10.24.••.14/24' : '10.24.88.14/24', rate: '1.8 / 0.4 Mbps', total: '4.12 / 1.08 GB', err: '0 / 0' },
+        { name: 'wlan0', type: '802.11ac · STANDBY', mac: netPrivacy ? 'd8:3a:dd:••:••:4b' : 'd8:3a:dd:91:c2:4b', ip: 'UNASSIGNED', rate: '0.0 / 0.0 Mbps', total: '0.00 / 0.00 GB', err: '0 / 0' },
+        { name: 'lo', type: 'Loopback · UP', mac: '00:00:00:00:00:00', ip: '127.0.0.1/8', rate: '0.4 / 0.4 Mbps', total: '312 / 312 MB', err: '0 / 0' }
+      ];
+      document.getElementById('net-table-body').innerHTML = ifaces.map(i => `
+        <tr>
+          <td class="px-gutter-sm py-gutter-xs text-primary">${i.name}</td>
+          <td class="px-gutter-sm py-gutter-xs">${i.type}</td>
+          <td class="px-gutter-sm py-gutter-xs text-on-surface-variant">${i.mac}</td>
+          <td class="px-gutter-sm py-gutter-xs">${i.ip}</td>
+          <td class="px-gutter-sm py-gutter-xs text-secondary">${i.rate}</td>
+          <td class="px-gutter-sm py-gutter-xs">${i.total}</td>
+          <td class="px-gutter-sm py-gutter-xs text-secondary">${i.err}</td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleNetPrivacy() {
+      netPrivacy = !netPrivacy;
+      document.getElementById('net-privacy-btn').textContent = 'Mask Sensitive IPs/MACs: ' + (netPrivacy ? 'ON' : 'OFF');
+      renderNetTable();
+    }
+
+    function switchHost(host) {
+      currentHost = host;
+      renderHost(host);
+      const prov = document.getElementById('twin-temp-prov');
+      const val = document.getElementById('twin-temp-val');
+      const state = document.getElementById('twin-temp-state');
+      const flag = document.getElementById('twin-throttle-flag');
+      const svgTemp = document.getElementById('svg-temp');
+      if (host === 'win') {
+        prov.textContent = 'UNAVAILABLE';
+        prov.className = 'font-mono text-mono-sm text-warning';
+        val.textContent = '--.- °C';
+        state.textContent = 'SENSOR UNAVAILABLE';
+        state.className = 'font-mono text-mono-sm text-warning';
+        flag.textContent = 'N/A ON WINDOWS';
+        svgTemp.textContent = 'N/A';
+        showToast('Host switched to Windows 11 Workstation (SMT 2:1)');
+      } else {
+        prov.textContent = 'MEASURED';
+        prov.className = 'font-mono text-mono-sm text-secondary';
+        val.textContent = '61.2 °C';
+        state.textContent = 'THERMAL OK (<75 °C)';
+        state.className = 'font-mono text-mono-sm text-secondary';
+        flag.textContent = '0x00000 · NONE';
+        svgTemp.textContent = '61.2 °C';
+        showToast('Host switched to Raspberry Pi 5 (ARM64)');
+      }
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+      else { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+    }
+
+    function toggleDesktopSidebar() {
+      const sidebar = document.getElementById('app-sidebar');
+      const labels = sidebar.querySelectorAll('.sidebar-label');
+      const icon = document.getElementById('collapse-icon');
+      sidebarCollapsed = !sidebarCollapsed;
+      if (sidebarCollapsed) { sidebar.classList.remove('w-64'); sidebar.classList.add('w-20'); labels.forEach(el => el.classList.add('hidden')); icon.textContent = 'left_panel_open'; }
+      else { sidebar.classList.remove('w-20'); sidebar.classList.add('w-64'); labels.forEach(el => el.classList.remove('hidden')); icon.textContent = 'left_panel_close'; }
+    }
+
+    function toggleMonitoring() {
+      monitoringActive = !monitoringActive;
+      const icon = document.getElementById('monitor-icon');
+      const text = document.getElementById('monitor-text');
+      const dot = document.getElementById('conn-dot');
+      const connLabel = document.getElementById('conn-label');
+      if (monitoringActive) {
+        icon.textContent = 'pause'; text.textContent = 'Stop Monitoring';
+        dot.classList.remove('bg-warning'); dot.classList.add('bg-secondary');
+        connLabel.textContent = 'CONNECTED';
+        showToast('Digital Twin telemetry resumed');
+      } else {
+        icon.textContent = 'play_arrow'; text.textContent = 'Start Monitoring';
+        dot.classList.remove('bg-secondary'); dot.classList.add('bg-warning');
+        connLabel.textContent = 'PAUSED';
+        showToast('Digital Twin telemetry paused');
+      }
+    }
+
+    function notifyNav(name) { showToast(name + ' view ready to be added next'); }
+
+    function updateClock() {
+      const now = new Date();
+      const t = String(now.getUTCHours()).padStart(2,'0') + ':' + String(now.getUTCMinutes()).padStart(2,'0') + ':' + String(now.getUTCSeconds()).padStart(2,'0');
+      document.getElementById('live-clock').textContent = t + ' UTC';
+      document.getElementById('twin-sample-ts').textContent = 'SAMPLE: 2026-12-25T' + t + 'Z';
+    }
+
+    renderHost('pi');
+    renderThreadTable('4102');
+    renderNetTable();
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+
+
+</body></html>

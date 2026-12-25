@@ -1,0 +1,484 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benchmark Centre — SAGE-EDGE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="49d03372c5f2226f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0A0D0C',
+        'on-surface': '#E8EEE9',
+        'on-surface-variant': '#8D9990',
+        'surface-container': '#111815',
+        'surface-container-high': '#18211C',
+        'surface-container-highest': '#1F2A24',
+        'outline': '#414845',
+        'outline-variant': '#2B322F',
+        'primary': '#A3B86A',
+        'on-primary': '#161F00',
+        'primary-container': '#283500',
+        'on-primary-container': '#D5EC98',
+        'secondary': '#43C98B',
+        'on-secondary': '#002112',
+        'secondary-container': '#003822',
+        'on-secondary-container': '#79FBB8',
+        'success': '#43C98B',
+        'on-success': '#002112',
+        'warning': '#E9AD48',
+        'on-warning': '#281800',
+        'warning-container': '#432C00',
+        'on-warning-container': '#FFDDAF',
+        'error': '#E45F5F',
+        'on-error': '#410006',
+        'error-container': '#68000F',
+        'on-error-container': '#FFDAD8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-xl': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-surface/80 z-30 lg:hidden hidden" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- Persistent Left Navigation Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 min-h-screen w-64 bg-surface-container border-r border-outline-variant flex flex-col justify-between transition-transform duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0 shrink-0">
+      <div class="flex flex-col">
+        <div class="h-14 px-gutter-lg border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-8 h-8 rounded bg-primary-container border border-primary flex items-center justify-center shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="#A3B86A" stroke-width="1.75"></polygon>
+                <circle cx="12" cy="12" r="3" fill="#43C98B"></circle>
+                <line x1="12" y1="2" x2="12" y2="9" stroke="#A3B86A" stroke-width="1.25"></line>
+                <line x1="21" y1="17" x2="14.6" y2="13.5" stroke="#A3B86A" stroke-width="1.25"></line>
+                <line x1="3" y1="17" x2="9.4" y2="13.5" stroke="#A3B86A" stroke-width="1.25"></line>
+              </svg>
+            </div>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">SAGE-EDGE</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">AICUXORA 2027 · PS-01</span>
+            </div>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse navigation" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant transition-colors duration-state-change ease-state-change hover:text-on-surface hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary shrink-0">
+            <span id="collapse-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">left_panel_close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../mission-control/MissionControl.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">radar</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Mission Control</span>
+          </a>
+          <a href="../digital-twin/DigitalTwin.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">developer_board</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Digital Twin</span>
+          </a>
+          <a href="../adaptive-intelligence/AdaptiveIntelligence.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">psychology</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Adaptive Intelligence</span>
+          </a>
+          <a href="../jury-challenge/JuryChallenge.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">science</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Jury Challenge</span>
+          </a>
+          <a href="../live-task-manager/LiveTaskManager.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">memory</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Live Task Manager</span>
+          </a>
+          <a href="#inference-lab" onclick="notifyNav(&#39;Inference &amp; Input Lab&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">grid_on</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Inference &amp; Input Lab</span>
+          </a>
+          <a href="../compression-lab/CompressionOptimizationLab.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Compression Lab</span>
+          </a>
+          <a href="../benchmark-centre/BenchmarkCentre.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container border border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md text-primary shrink-0" aria-hidden="true">speed</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Benchmark Centre</span>
+          </a>
+          <a href="#model-registry" onclick="notifyNav(&#39;Model Registry&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Model Registry</span>
+          </a>
+          <a href="#architecture-search" onclick="notifyNav(&#39;Architecture Search&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">account_tree</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Architecture Search</span>
+          </a>
+          <a href="#system-diagnostics" onclick="notifyNav(&#39;System Diagnostics&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">monitor_heart</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">System Diagnostics</span>
+          </a>
+          <a href="#evidence-reports" onclick="notifyNav(&#39;Evidence &amp; Reports&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Evidence &amp; Reports</span>
+          </a>
+          <a href="#settings" onclick="notifyNav(&#39;Settings&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-label p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Defense PS-01</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          Adaptive Intelligence. Efficient Execution. Edge Autonomy.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Compact Top Status Bar -->
+      <header class="sticky top-0 z-20 min-h-14 bg-surface-container border-b border-outline-variant px-gutter-lg lg:px-gutter-xl py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <button type="button" onclick="toggleMobileSidebar(true)" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high text-on-surface border border-outline-variant">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">SYSTEM:</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">SAGE-EDGE</span>
+          </div>
+          <span class="text-outline hidden sm:inline">|</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">HOST:</span>
+            <select aria-label="Target host platform" class="bg-surface-container-high border border-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+              <option value="pi">Raspberry Pi 5 (ARM64)</option>
+              <option value="win">Windows 11 Workstation</option>
+            </select>
+          </div>
+          <span class="text-outline hidden md:inline">|</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Telemetry connected" class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">CONNECTED</span>
+          </div>
+          <div class="hidden xl:flex items-center gap-gutter-md pl-gutter-sm border-l border-outline-variant">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">CPU <strong class="text-on-surface">42.6%</strong></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">RAM <strong class="text-on-surface">2.84 GB</strong></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">MODEL <strong class="text-primary">sage-cnn-int8-pc</strong></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">CTRL <strong class="text-secondary">AUTO</strong></span>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="mono-sm" id="live-clock" class="font-mono text-mono-sm text-on-surface-variant tabular-nums hidden sm:inline">08:58:14 UTC</span>
+          <button type="button" onclick="showToast(&#39;Use canvas Export toolbar for benchmark evidence&#39;)" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-md">Run Suite</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl max-w-[1440px] w-full mx-auto">
+
+        <!-- Header -->
+        <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg border-b border-outline-variant pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-secondary-container text-on-secondary-container border border-secondary font-mono text-mono-sm uppercase">
+                <span data-design-text-token="mono-sm">LOCKED WORKLOAD: CIFAR-100 · 1,000 FRAMES</span>
+              </span>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container border border-primary font-mono text-mono-sm uppercase whitespace-nowrap">
+                <span data-design-text-token="mono-sm">DEVICE: RPI5 BCM2712 · 4P/4L</span>
+              </span>
+            </div>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface tracking-tight">BENCHMARK CENTRE — HARDWARE EVIDENCE</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">Hardware-attributed inference benchmarks comparing every model family on identical inputs, with before/during/after telemetry.</p>
+          </div>
+          <div class="bg-surface-container border border-outline-variant rounded p-gutter-sm font-mono text-mono-sm text-on-surface-variant">
+            Energy Provenance: <strong class="text-warning">ESTIMATED (PMIC VDD_CORE + 5V rail model)</strong>
+          </div>
+        </section>
+
+        <!-- Hardware Environment & Phase Capture Strip -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">Before Benchmark (Idle Baseline)</span>
+            <span class="font-mono text-mono-md text-on-surface">CPU 8.4% · 1.50 GHz · 48.1 °C · 1.92 GB RAM</span>
+            <span class="font-mono text-mono-sm text-secondary">Throttling: 0x00000 · Swap: 0 B</span>
+          </article>
+          <article class="bg-surface-container border border-primary rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-primary uppercase">During Benchmark (Peak Load)</span>
+            <span class="font-mono text-mono-md text-on-surface">CPU 78.2% · 2.40 GHz · 66.4 °C · 3.14 GB RAM</span>
+            <span class="font-mono text-mono-sm text-secondary">Throttling: 0x00000 · Disk: 14.2 MB/s</span>
+          </article>
+          <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase">After Benchmark (Cooldown +10s)</span>
+            <span class="font-mono text-mono-md text-on-surface">CPU 11.2% · 1.50 GHz · 52.8 °C · 1.98 GB RAM</span>
+            <span class="font-mono text-mono-sm text-secondary">Memory Released: 1.16 GB · Clean</span>
+          </article>
+        </section>
+
+        <!-- Visual Benchmark Comparison Charts -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Latency Comparison (Median vs. P95 ms)</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Lower is better · Dashed line marks 20.0 ms SLA target</p>
+              </div>
+              <span class="font-mono text-mono-sm text-secondary">UNIT: ms</span>
+            </header>
+            <svg viewBox="0 0 460 190" class="w-full h-auto" role="img" aria-label="Median and P95 Latency comparison across 6 candidates">
+              <!-- Grid & SLA Line -->
+              <line x1="88" y1="20" x2="88" y2="160" stroke="#414845" stroke-width="1"></line>
+              <line x1="88" y1="160" x2="440" y2="160" stroke="#414845" stroke-width="1"></line>
+              <!-- 20ms SLA line (x = 88 + (20/30)*330 = 308) -->
+              <line x1="308" y1="16" x2="308" y2="164" stroke="#E45F5F" stroke-width="1.25" stroke-dasharray="4 3"></line>
+              <text x="312" y="24" fill="#E45F5F" font-family="JetBrains Mono, monospace" font-size="9">SLA 20.0 ms</text>
+
+              <!-- FP32: 21.8 / 28.4 -->
+              <text x="8" y="37" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">FP32 Base</text>
+              <rect x="88" y="26" width="240" height="7" rx="1" fill="#A3B86A"></rect>
+              <rect x="88" y="35" width="312" height="7" rx="1" fill="#E45F5F"></rect>
+              <text x="405" y="40" fill="#E45F5F" font-family="JetBrains Mono, monospace" font-size="9">28.4</text>
+
+              <!-- FP16: 15.2 / 19.6 -->
+              <text x="8" y="61" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">FP16 Half</text>
+              <rect x="88" y="50" width="167" height="7" rx="1" fill="#A3B86A"></rect>
+              <rect x="88" y="59" width="215" height="7" rx="1" fill="#E9AD48"></rect>
+              <text x="308" y="64" fill="#E9AD48" font-family="JetBrains Mono, monospace" font-size="9">19.6</text>
+
+              <!-- INT8: 9.4 / 11.4 -->
+              <text x="8" y="85" fill="#D5EC98" font-family="JetBrains Mono, monospace" font-size="9">INT8 PC</text>
+              <rect x="88" y="74" width="103" height="7" rx="1" fill="#A3B86A"></rect>
+              <rect x="88" y="83" width="125" height="7" rx="1" fill="#43C98B"></rect>
+              <text x="218" y="88" fill="#43C98B" font-family="JetBrains Mono, monospace" font-size="9">11.4</text>
+
+              <!-- Pruned: 11.8 / 14.9 -->
+              <text x="8" y="109" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">Pruned 50%</text>
+              <rect x="88" y="98" width="130" height="7" rx="1" fill="#A3B86A"></rect>
+              <rect x="88" y="107" width="164" height="7" rx="1" fill="#43C98B"></rect>
+              <text x="257" y="112" fill="#E8EEE9" font-family="JetBrains Mono, monospace" font-size="9">14.9</text>
+
+              <!-- Distilled: 6.2 / 7.8 -->
+              <text x="8" y="133" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">Distilled</text>
+              <rect x="88" y="122" width="68" height="7" rx="1" fill="#A3B86A"></rect>
+              <rect x="88" y="131" width="86" height="7" rx="1" fill="#43C98B"></rect>
+              <text x="179" y="136" fill="#E8EEE9" font-family="JetBrains Mono, monospace" font-size="9">7.8</text>
+
+              <!-- Adaptive SAGE: 9.8 / 11.9 -->
+              <text x="8" y="155" fill="#43C98B" font-family="JetBrains Mono, monospace" font-size="9">SAGE Auto</text>
+              <rect x="88" y="144" width="108" height="7" rx="1" fill="#A3B86A"></rect>
+              <rect x="88" y="153" width="131" height="7" rx="1" fill="#43C98B"></rect>
+              <text x="224" y="158" fill="#43C98B" font-family="JetBrains Mono, monospace" font-size="9">11.9</text>
+
+              <text x="88" y="178" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">0 ms</text>
+              <text x="198" y="178" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">10 ms</text>
+              <text x="300" y="178" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">20 ms</text>
+              <text x="410" y="178" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">30 ms</text>
+            </svg>
+          </article>
+
+          <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Accuracy vs. Peak RSS Footprint</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Top-left is optimal (high accuracy, low memory) · Min accuracy 92.0%</p>
+              </div>
+              <span class="font-mono text-mono-sm text-primary">PARETO FRONTIER</span>
+            </header>
+            <svg viewBox="0 0 460 190" class="w-full h-auto" role="img" aria-label="Accuracy versus Peak RSS memory footprint scatter plot">
+              <line x1="56" y1="16" x2="56" y2="156" stroke="#414845" stroke-width="1"></line>
+              <line x1="56" y1="156" x2="440" y2="156" stroke="#414845" stroke-width="1"></line>
+              <!-- 92% accuracy floor (y = 86) -->
+              <line x1="56" y1="86" x2="440" y2="86" stroke="#E9AD48" stroke-width="1" stroke-dasharray="4 3"></line>
+              <text x="352" y="81" fill="#E9AD48" font-family="JetBrains Mono, monospace" font-size="9">Min Acc 92.0%</text>
+
+              <!-- Pareto curve -->
+              <path d="M112,135 Q160,55 166,46 T258,34 T404,28" fill="none" stroke="#414845" stroke-width="1.25" stroke-dasharray="3 3"></path>
+
+              <!-- Distilled: 218 MB, 88.9% -->
+              <circle cx="112" cy="135" r="5" fill="#E9AD48"></circle>
+              <text x="120" y="138" fill="#E9AD48" font-family="JetBrains Mono, monospace" font-size="9">Distilled (218MB, 88.9%)</text>
+
+              <!-- INT8 PC & Adaptive SAGE: 412 MB, 93.4% / 93.6% -->
+              <circle cx="166" cy="46" r="7" fill="#43C98B" stroke="#D5EC98" stroke-width="1.5"></circle>
+              <text x="178" y="44" fill="#43C98B" font-family="JetBrains Mono, monospace" font-size="9">INT8 / SAGE (412MB, 93.6%)</text>
+
+              <!-- Pruned: 468 MB, 92.1% -->
+              <circle cx="182" cy="82" r="5" fill="#A3B86A"></circle>
+              <text x="190" y="80" fill="#A3B86A" font-family="JetBrains Mono, monospace" font-size="9">Pruned (468MB)</text>
+
+              <!-- FP16: 740 MB, 94.0% -->
+              <circle cx="258" cy="34" r="5" fill="#8D9990"></circle>
+              <text x="266" y="37" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">FP16 (740MB)</text>
+
+              <!-- FP32: 1240 MB, 94.2% -->
+              <circle cx="404" cy="28" r="5" fill="#E45F5F"></circle>
+              <text x="328" y="22" fill="#E45F5F" font-family="JetBrains Mono, monospace" font-size="9">FP32 (1.24GB)</text>
+
+              <text x="16" y="28" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">95%</text>
+              <text x="16" y="88" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">92%</text>
+              <text x="16" y="152" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">88%</text>
+              <text x="56" y="176" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">0 MB</text>
+              <text x="196" y="176" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">512 MB</text>
+              <text x="360" y="176" fill="#8D9990" font-family="JetBrains Mono, monospace" font-size="9">1,280 MB</text>
+            </svg>
+          </article>
+        </section>
+
+        <!-- Full Candidate Comparison Matrix -->
+        <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-sm">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Candidate Benchmark Matrix (Identical Workload &amp; Inputs)</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">FP32 Baseline vs. FP16 vs. INT8 vs. Pruned vs. Distilled vs. Adaptive SAGE</p>
+            </div>
+            <span class="font-mono text-mono-sm text-secondary">MEASURED ON RPI5-EDGE-01</span>
+          </header>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-high border-b border-outline-variant">
+                <tr>
+                  <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Candidate</th>
+                  <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Load Time</th>
+                  <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Median / P95</th>
+                  <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Throughput</th>
+                  <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Accuracy</th>
+                  <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Peak RSS</th>
+                  <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">CPU / Threads</th>
+                  <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Peak Temp</th>
+                  <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Switch Overhead</th>
+                  <th class="px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Est. Energy</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant font-mono text-mono-sm">
+                <tr><td class="px-gutter-sm py-gutter-xs text-on-surface">FP32 Baseline</td><td>482 ms</td><td>21.8 / 28.4 ms</td><td>45.8 fps</td><td>94.2%</td><td class="text-warning">1,240 MB</td><td>78.2% · 6T</td><td>66.4 °C</td><td>—</td><td class="text-warning">0.184 J/inf [EST]</td></tr>
+                <tr><td class="px-gutter-sm py-gutter-xs text-on-surface">FP16 Half</td><td>310 ms</td><td>15.2 / 19.6 ms</td><td>65.7 fps</td><td>94.0%</td><td>740 MB</td><td>62.4% · 6T</td><td>63.8 °C</td><td>112 ms</td><td class="text-warning">0.128 J/inf [EST]</td></tr>
+                <tr><td class="px-gutter-sm py-gutter-xs text-primary">INT8 Per-Channel</td><td>184 ms</td><td class="text-secondary">9.4 / 11.4 ms</td><td class="text-secondary">106.3 fps</td><td>93.4%</td><td class="text-secondary">412 MB</td><td>38.6% · 4T</td><td>59.2 °C</td><td>84 ms</td><td class="text-warning">0.072 J/inf [EST]</td></tr>
+                <tr><td class="px-gutter-sm py-gutter-xs text-on-surface">Pruned (50% L1)</td><td>210 ms</td><td>11.8 / 14.9 ms</td><td>84.7 fps</td><td>92.1%</td><td>468 MB</td><td>44.1% · 4T</td><td>60.1 °C</td><td>94 ms</td><td class="text-warning">0.088 J/inf [EST]</td></tr>
+                <tr><td class="px-gutter-sm py-gutter-xs text-on-surface">Distilled Tiny</td><td>118 ms</td><td>6.2 / 7.8 ms</td><td>161.2 fps</td><td class="text-warning">88.9%</td><td>218 MB</td><td>24.0% · 2T</td><td>55.4 °C</td><td>62 ms</td><td class="text-warning">0.044 J/inf [EST]</td></tr>
+                <tr class="bg-primary-container/30"><td class="px-gutter-sm py-gutter-xs text-primary">Adaptive SAGE</td><td>184 ms</td><td class="text-secondary">9.8 / 11.9 ms</td><td class="text-secondary">102.0 fps</td><td class="text-secondary">93.6%</td><td class="text-secondary">412 MB</td><td>36.2% · 4T</td><td>58.9 °C</td><td>84 ms (1x)</td><td class="text-warning">0.074 J/inf [EST]</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" role="status" class="fixed bottom-gutter-lg right-gutter-lg z-50 bg-surface-container-highest border border-primary rounded-md px-gutter-lg py-gutter-md flex items-center gap-gutter-sm hidden">
+    <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">info</span>
+    <span id="toast-msg" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Ready</span>
+  </div>
+
+  <script>
+    let sidebarCollapsed = false;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+      else { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+    }
+    function toggleDesktopSidebar() {
+      const sidebar = document.getElementById('app-sidebar');
+      const labels = sidebar.querySelectorAll('.sidebar-label');
+      const icon = document.getElementById('collapse-icon');
+      sidebarCollapsed = !sidebarCollapsed;
+      if (sidebarCollapsed) { sidebar.classList.remove('w-64'); sidebar.classList.add('w-20'); labels.forEach(el => el.classList.add('hidden')); icon.textContent = 'left_panel_open'; }
+      else { sidebar.classList.remove('w-20'); sidebar.classList.add('w-64'); labels.forEach(el => el.classList.remove('hidden')); icon.textContent = 'left_panel_close'; }
+    }
+    function notifyNav(name) { showToast(name + ' view ready to be added next'); }
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('live-clock').textContent = String(now.getUTCHours()).padStart(2,'0') + ':' + String(now.getUTCMinutes()).padStart(2,'0') + ':' + String(now.getUTCSeconds()).padStart(2,'0') + ' UTC';
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+
+
+</body></html>

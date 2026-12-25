@@ -1,0 +1,551 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jury Challenge Mode — SAGE-EDGE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="49d03372c5f2226f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0A0D0C',
+        'on-surface': '#E8EEE9',
+        'on-surface-variant': '#8D9990',
+        'surface-container': '#111815',
+        'surface-container-high': '#18211C',
+        'surface-container-highest': '#1F2A24',
+        'outline': '#414845',
+        'outline-variant': '#2B322F',
+        'primary': '#A3B86A',
+        'on-primary': '#161F00',
+        'primary-container': '#283500',
+        'on-primary-container': '#D5EC98',
+        'secondary': '#43C98B',
+        'on-secondary': '#002112',
+        'secondary-container': '#003822',
+        'on-secondary-container': '#79FBB8',
+        'success': '#43C98B',
+        'on-success': '#002112',
+        'warning': '#E9AD48',
+        'on-warning': '#281800',
+        'warning-container': '#432C00',
+        'on-warning-container': '#FFDDAF',
+        'error': '#E45F5F',
+        'on-error': '#410006',
+        'error-container': '#68000F',
+        'on-error-container': '#FFDAD8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-xl': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-surface/80 z-30 lg:hidden hidden" onclick="toggleMobileSidebar(false)"></div>
+
+    <!-- Persistent Left Navigation Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 min-h-screen w-64 bg-surface-container border-r border-outline-variant flex flex-col justify-between transition-transform duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0 shrink-0">
+      <div class="flex flex-col">
+        <div class="h-14 px-gutter-lg border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-8 h-8 rounded bg-primary-container border border-primary flex items-center justify-center shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="#A3B86A" stroke-width="1.75"></polygon>
+                <circle cx="12" cy="12" r="3" fill="#43C98B"></circle>
+                <line x1="12" y1="2" x2="12" y2="9" stroke="#A3B86A" stroke-width="1.25"></line>
+                <line x1="21" y1="17" x2="14.6" y2="13.5" stroke="#A3B86A" stroke-width="1.25"></line>
+                <line x1="3" y1="17" x2="9.4" y2="13.5" stroke="#A3B86A" stroke-width="1.25"></line>
+              </svg>
+            </div>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">SAGE-EDGE</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">AICUXORA 2027 · PS-01</span>
+            </div>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="toggleDesktopSidebar()" aria-label="Collapse navigation" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface hover:border-outline shrink-0">
+            <span id="collapse-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">left_panel_close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../mission-control/MissionControl.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">radar</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Mission Control</span>
+          </a>
+          <a href="../digital-twin/DigitalTwin.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">developer_board</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Digital Twin</span>
+          </a>
+          <a href="../adaptive-intelligence/AdaptiveIntelligence.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">psychology</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Adaptive Intelligence</span>
+          </a>
+          <a href="../jury-challenge/JuryChallenge.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container border border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md text-primary shrink-0" aria-hidden="true">science</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Jury Challenge</span>
+          </a>
+          <a href="../live-task-manager/LiveTaskManager.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">memory</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Live Task Manager</span>
+          </a>
+          <a href="#inference-lab" onclick="notifyNav(&#39;Inference &amp; Input Lab&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">grid_on</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Inference &amp; Input Lab</span>
+          </a>
+          <a href="../compression-lab/CompressionOptimizationLab.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Compression Lab</span>
+          </a>
+          <a href="../benchmark-centre/BenchmarkCentre.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">speed</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Benchmark Centre</span>
+          </a>
+          <a href="#model-registry" onclick="notifyNav(&#39;Model Registry&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Model Registry</span>
+          </a>
+          <a href="#architecture-search" onclick="notifyNav(&#39;Architecture Search&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">account_tree</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Architecture Search</span>
+          </a>
+          <a href="#system-diagnostics" onclick="notifyNav(&#39;System Diagnostics&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">monitor_heart</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">System Diagnostics</span>
+          </a>
+          <a href="#evidence-reports" onclick="notifyNav(&#39;Evidence &amp; Reports&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Evidence &amp; Reports</span>
+          </a>
+          <a href="#settings" onclick="notifyNav(&#39;Settings&#39;)" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant border border-transparent hover:bg-surface-container-high hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-label p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">Defense PS-01</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Adaptive Intelligence. Efficient Execution. Edge Autonomy.</p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Compact Top Status Bar -->
+      <header class="sticky top-0 z-20 min-h-14 bg-surface-container border-b border-outline-variant px-gutter-lg lg:px-gutter-xl py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <button type="button" onclick="toggleMobileSidebar(true)" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high text-on-surface border border-outline-variant">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">SYSTEM:</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">SAGE-EDGE</span>
+          </div>
+          <span class="text-outline hidden sm:inline">|</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">HOST:</span>
+            <select id="host-selector" onchange="showToast(&#39;Host view: &#39; + this.value)" aria-label="Target host platform" class="bg-surface-container-high border border-outline-variant rounded-sm px-gutter-sm py-gutter-xs font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+              <option value="pi">Raspberry Pi 5 (ARM64)</option>
+              <option value="win">Windows 11 Workstation</option>
+            </select>
+          </div>
+          <span class="text-outline hidden md:inline">|</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Telemetry connected" id="conn-dot" class="inline-block w-2 h-2 rounded-full bg-secondary"></span>
+            <span data-design-text-token="mono-sm" id="conn-label" class="font-mono text-mono-sm text-secondary">CONNECTED</span>
+          </div>
+          <div class="hidden xl:flex items-center gap-gutter-md pl-gutter-sm border-l border-outline-variant">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">CPU <strong class="text-on-surface">42.6%</strong></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">RAM <strong class="text-on-surface">2.84 GB</strong></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">MODEL <strong class="text-primary">sage-cnn-int8-pc</strong></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">CTRL <strong class="text-secondary">AUTO</strong></span>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="mono-sm" id="live-clock" class="font-mono text-mono-sm text-on-surface-variant tabular-nums hidden sm:inline">08:51:34 UTC</span>
+          <button id="monitor-toggle-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleMonitoring()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container">
+            <span id="monitor-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">pause</span>
+            <span id="monitor-text" data-design-text-token="label-md">Stop Monitoring</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl max-w-[1440px] w-full mx-auto">
+
+        <!-- Header + Challenge Controls -->
+        <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg border-b border-outline-variant pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container border border-warning font-mono text-mono-sm uppercase whitespace-nowrap">
+                <span data-design-text-token="mono-sm">SIMULATED SCENARIO HARNESS</span>
+              </span>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary-container border border-primary font-mono text-mono-sm uppercase whitespace-nowrap">
+                <span data-design-text-token="mono-sm">EXP-2026-1225-001</span>
+              </span>
+            </div>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface tracking-tight">JURY CHALLENGE MODE</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">Reproducible demonstration control room: inject bounded resource pressure and verify autonomous adaptation.</p>
+          </div>
+
+          <!-- Challenge Transport Controls -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" onclick="startChallenge()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-md hover:bg-on-primary-container">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-md">Start Challenge</span>
+            </button>
+            <button type="button" onclick="advanceChallenge()" class="px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline font-label text-label-md hover:bg-surface-container-highest">
+              <span data-design-text-token="label-md">Next Stage</span>
+            </button>
+            <button type="button" onclick="pauseChallenge()" class="px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md hover:border-outline">
+              <span data-design-text-token="label-md">Pause</span>
+            </button>
+            <button type="button" onclick="resetChallenge()" class="px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md hover:text-on-surface">
+              <span data-design-text-token="label-md">Reset</span>
+            </button>
+            <button type="button" onclick="showToast(&#39;Generated reproducible JSON/CSV report EXP-2026-1225-001&#39;)" class="px-gutter-md py-gutter-sm rounded bg-secondary-container text-on-secondary-container border border-secondary font-label text-label-md hover:opacity-90">
+              <span data-design-text-token="label-md">Generate Report</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Prominent 8-Stage Demonstration Timeline -->
+        <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Demonstration Timeline</h2>
+            <span id="jc-status-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">STAGE 1 / 8 · READY</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-gutter-sm">
+            <div id="tl-0" class="tl-node p-gutter-sm rounded bg-surface-container-high border border-primary flex flex-col gap-gutter-xs"><span class="font-mono text-mono-sm text-primary">01</span><span class="font-label text-label-md text-on-surface">READY</span></div>
+            <div id="tl-1" class="tl-node p-gutter-sm rounded bg-surface-container-high border border-outline-variant flex flex-col gap-gutter-xs"><span class="font-mono text-mono-sm text-on-surface-variant">02</span><span class="font-label text-label-md text-on-surface-variant">BASELINE</span></div>
+            <div id="tl-2" class="tl-node p-gutter-sm rounded bg-surface-container-high border border-outline-variant flex flex-col gap-gutter-xs"><span class="font-mono text-mono-sm text-on-surface-variant">03</span><span class="font-label text-label-md text-on-surface-variant">PRESSURE</span></div>
+            <div id="tl-3" class="tl-node p-gutter-sm rounded bg-surface-container-high border border-outline-variant flex flex-col gap-gutter-xs"><span class="font-mono text-mono-sm text-on-surface-variant">04</span><span class="font-label text-label-md text-on-surface-variant">DETECTION</span></div>
+            <div id="tl-4" class="tl-node p-gutter-sm rounded bg-surface-container-high border border-outline-variant flex flex-col gap-gutter-xs"><span class="font-mono text-mono-sm text-on-surface-variant">05</span><span class="font-label text-label-md text-on-surface-variant">DECISION</span></div>
+            <div id="tl-5" class="tl-node p-gutter-sm rounded bg-surface-container-high border border-outline-variant flex flex-col gap-gutter-xs"><span class="font-mono text-mono-sm text-on-surface-variant">06</span><span class="font-label text-label-md text-on-surface-variant">ADAPTATION</span></div>
+            <div id="tl-6" class="tl-node p-gutter-sm rounded bg-surface-container-high border border-outline-variant flex flex-col gap-gutter-xs"><span class="font-mono text-mono-sm text-on-surface-variant">07</span><span class="font-label text-label-md text-on-surface-variant">VERIFICATION</span></div>
+            <div id="tl-7" class="tl-node p-gutter-sm rounded bg-surface-container-high border border-outline-variant flex flex-col gap-gutter-xs"><span class="font-mono text-mono-sm text-on-surface-variant">08</span><span class="font-label text-label-md text-on-surface-variant">REPORT</span></div>
+          </div>
+        </section>
+
+        <!-- Steps 1-3: Scenario Selection, Baseline Inference, Resource Pressure -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Step 1 -->
+          <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Step 1 · Select Scenario</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning">SIMULATED</span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <button type="button" onclick="selectScenario(&#39;Normal Operation&#39;, this)" class="scen-btn text-left px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-high font-label text-label-md text-on-surface-variant hover:text-on-surface">Normal Operation</button>
+              <button type="button" onclick="selectScenario(&#39;CPU Pressure (Bounded Matrix)&#39;, this)" class="scen-btn text-left px-gutter-md py-gutter-sm rounded border border-primary bg-primary-container font-label text-label-md text-on-primary-container">CPU Pressure (Bounded Matrix)</button>
+              <button type="button" onclick="selectScenario(&#39;Memory Pressure (RSS Cap)&#39;, this)" class="scen-btn text-left px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-high font-label text-label-md text-on-surface-variant hover:text-on-surface">Memory Pressure (RSS Cap)</button>
+              <button type="button" onclick="selectScenario(&#39;Thermal Constraint (Simulated)&#39;, this)" class="scen-btn text-left px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-high font-label text-label-md text-on-surface-variant hover:text-on-surface">Thermal Constraint (Simulated)</button>
+              <button type="button" onclick="selectScenario(&#39;Combined Resource Pressure&#39;, this)" class="scen-btn text-left px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-high font-label text-label-md text-on-surface-variant hover:text-on-surface">Combined Resource Pressure</button>
+            </div>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Step 2 · Baseline Inference</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">MEASURED</span>
+            </header>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex justify-between"><span class="text-body-sm text-on-surface-variant">Registered Model</span><span class="font-mono text-mono-sm text-on-surface">sage-cnn-fp32</span></div>
+              <div class="flex justify-between"><span class="text-body-sm text-on-surface-variant">Baseline Accuracy</span><span class="font-mono text-mono-sm text-on-surface tabular-nums">98.9%</span></div>
+              <div class="flex justify-between"><span class="text-body-sm text-on-surface-variant">Baseline P95 Latency</span><span class="font-mono text-mono-sm text-warning tabular-nums">34.2 ms (SLA &gt; 20 ms)</span></div>
+              <div class="flex justify-between"><span class="text-body-sm text-on-surface-variant">Baseline CPU / RAM</span><span class="font-mono text-mono-sm text-on-surface tabular-nums">38.4% · 48.2 MB</span></div>
+            </div>
+            <button type="button" onclick="advanceChallenge()" class="w-full px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline font-label text-label-md hover:bg-surface-container-highest">Record Baseline</button>
+          </article>
+
+          <!-- Step 3 -->
+          <article class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Step 3 · Pressure Injection</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning">BOUNDED</span>
+            </header>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex justify-between"><span class="text-body-sm text-on-surface-variant">Background Task</span><span class="font-mono text-mono-sm text-on-surface">matrix_mul_4x4</span></div>
+              <div class="flex justify-between"><span class="text-body-sm text-on-surface-variant">Observed CPU Load</span><span id="jc-cpu" class="font-mono text-mono-sm text-warning tabular-nums">79.4%</span></div>
+              <div class="flex justify-between"><span class="text-body-sm text-on-surface-variant">Constraint Detected</span><span id="jc-constraint" class="font-mono text-mono-sm text-error">SLA BREACH RISK</span></div>
+              <div class="flex justify-between"><span class="text-body-sm text-on-surface-variant">Safety Bound</span><span class="font-mono text-mono-sm text-secondary">AUTO-CAP 85% CPU</span></div>
+            </div>
+            <button type="button" onclick="advanceChallenge()" class="w-full px-gutter-md py-gutter-sm rounded bg-warning-container text-on-warning-container border border-warning font-label text-label-md hover:opacity-90">Inject Bounded Pressure</button>
+          </article>
+        </section>
+
+        <!-- Live Hardware Stress Visualization -->
+        <section class="bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Live Hardware Stress Visualization (Before vs. During Pressure)</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Real-time per-core utilization, frequency scaling, thread activity, memory/swap, thermal flags, and disk I/O</p>
+            </div>
+            <span class="font-mono text-mono-sm text-warning">BOUNDED WORKLOAD · STOP GUARDRAIL ACTIVE</span>
+          </header>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md font-mono text-mono-sm">
+            <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Per-Logical-CPU Load</span>
+              <span class="text-on-surface">CPU0: 84% · CPU1: 81%</span>
+              <span class="text-on-surface">CPU2: 78% · CPU3: 74%</span>
+              <span class="text-primary">Freq: 2400 MHz (Max)</span>
+            </div>
+            <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Process &amp; Thread Activity</span>
+              <span class="text-warning">matrix_mul_4x4: 48.2% (4T)</span>
+              <span class="text-primary">sage-infer: 31.2% (6T)</span>
+              <span class="text-on-surface-variant">Ctx Switches: 24,110/s</span>
+            </div>
+            <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Memory &amp; Swap</span>
+              <span class="text-on-surface">Used: 4.18 / 8.00 GB</span>
+              <span class="text-secondary">Swap In/Out: 0 / 0 pages/s</span>
+              <span class="text-on-surface-variant">Inference RSS: 412 MB</span>
+            </div>
+            <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Thermal &amp; Disk I/O</span>
+              <span class="text-warning">SoC Temp: 68.4 °C (+7.2 °C)</span>
+              <span class="text-secondary">Throttled: 0x00000 (None)</span>
+              <span class="text-on-surface-variant">Disk: 16.4 / 5.2 MB/s</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Steps 4-6: Adaptive Decision, Before/After Verification, Evidence Summary -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <article class="lg:col-span-5 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Step 4 · Adaptive Decision</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">SAGE BRAIN</span>
+            </header>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="bg-surface-container-high border border-outline-variant rounded p-gutter-sm flex justify-between">
+                <span class="text-body-sm text-on-surface-variant">Selected Candidate</span>
+                <span class="font-mono text-mono-sm text-primary">sage-cnn-int8-pc</span>
+              </div>
+              <p class="text-body-sm text-on-surface-variant">
+                <strong class="text-on-surface">Selection Reason:</strong> Holds P95 latency under 20.0 ms during 79% CPU contention with minimal 0.5% accuracy delta.
+              </p>
+              <p class="text-body-sm text-error">
+                <strong>Rejected:</strong> sage-cnn-int8-pt (96.8% acc &lt; 97.5% floor), sage-cnn-fp32 (34.2 ms SLA violation).
+              </p>
+            </div>
+          </article>
+
+          <article class="lg:col-span-7 bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Steps 5 &amp; 6 · Before / After Verification &amp; Evidence</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">ADAPTATION VERIFIED</span>
+            </header>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-high border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Metric</th>
+                    <th scope="col" class="px-gutter-md py-gutter-xs font-label text-label-sm text-on-surface-variant uppercase">Before (FP32)</th>
+                    <th scope="col" class="px-gutter-md py-gutter-xs font-label text-label-sm text-primary uppercase">After (INT8-PC)</th>
+                    <th scope="col" class="px-gutter-md py-gutter-xs font-label text-label-sm text-secondary uppercase">Measured Delta</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">P95 Latency</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-error tabular-nums">34.2 ms</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary tabular-nums">11.4 ms</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary tabular-nums">-66.7% (PASS)</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">Model RAM</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums">48.2 MB</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary tabular-nums">14.6 MB</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary tabular-nums">-69.7%</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">Validation Accuracy</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant tabular-nums">98.9%</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface tabular-nums">98.4%</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-primary tabular-nums">-0.5% (OK)</td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface">Switch Overhead</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface-variant">—</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface tabular-nums">0.42 ms</td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-secondary">0 DROPPED</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" role="status" class="fixed bottom-gutter-lg right-gutter-lg z-50 bg-surface-container-highest border border-primary rounded-md px-gutter-lg py-gutter-md flex items-center gap-gutter-sm hidden">
+    <span class="material-symbols-outlined text-headline-md text-primary" aria-hidden="true">info</span>
+    <span id="toast-msg" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Ready</span>
+  </div>
+
+  <script>
+    let sidebarCollapsed = false;
+    let monitoringActive = true;
+    let jcStage = 0;
+    const jcNames = ['READY','BASELINE','PRESSURE','DETECTION','DECISION','ADAPTATION','VERIFICATION','REPORT'];
+
+    function setTimeline(idx) {
+      jcStage = idx;
+      for (let i = 0; i < 8; i++) {
+        const el = document.getElementById('tl-' + i);
+        if (i === idx) {
+          el.classList.remove('border-outline-variant');
+          el.classList.add('border-primary');
+        } else {
+          el.classList.remove('border-primary');
+          el.classList.add('border-outline-variant');
+        }
+      }
+      document.getElementById('jc-status-label').textContent = 'STAGE ' + (idx + 1) + ' / 8 · ' + jcNames[idx];
+    }
+
+    function startChallenge() { setTimeline(1); showToast('Challenge started: recording baseline inference'); }
+    function advanceChallenge() { setTimeline((jcStage + 1) % 8); showToast('Advanced to ' + jcNames[jcStage]); }
+    function pauseChallenge() { showToast('Challenge paused at ' + jcNames[jcStage]); }
+    function resetChallenge() { setTimeline(0); showToast('Challenge reset to READY'); }
+
+    function selectScenario(name, btn) {
+      document.querySelectorAll('.scen-btn').forEach(b => {
+        b.classList.remove('border-primary', 'bg-primary-container', 'text-on-primary-container');
+        b.classList.add('border-outline-variant', 'bg-surface-container-high', 'text-on-surface-variant');
+      });
+      btn.classList.add('border-primary', 'bg-primary-container', 'text-on-primary-container');
+      btn.classList.remove('border-outline-variant', 'bg-surface-container-high', 'text-on-surface-variant');
+      showToast('Scenario selected (SIMULATED): ' + name);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (open) { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+      else { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+    }
+
+    function toggleDesktopSidebar() {
+      const sidebar = document.getElementById('app-sidebar');
+      const labels = sidebar.querySelectorAll('.sidebar-label');
+      const icon = document.getElementById('collapse-icon');
+      sidebarCollapsed = !sidebarCollapsed;
+      if (sidebarCollapsed) { sidebar.classList.remove('w-64'); sidebar.classList.add('w-20'); labels.forEach(el => el.classList.add('hidden')); icon.textContent = 'left_panel_open'; }
+      else { sidebar.classList.remove('w-20'); sidebar.classList.add('w-64'); labels.forEach(el => el.classList.remove('hidden')); icon.textContent = 'left_panel_close'; }
+    }
+
+    function toggleMonitoring() {
+      monitoringActive = !monitoringActive;
+      document.getElementById('monitor-icon').textContent = monitoringActive ? 'pause' : 'play_arrow';
+      document.getElementById('monitor-text').textContent = monitoringActive ? 'Stop Monitoring' : 'Start Monitoring';
+      showToast(monitoringActive ? 'Monitoring resumed' : 'Monitoring paused');
+    }
+
+    function notifyNav(name) { showToast(name + ' view ready to be added next'); }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('live-clock').textContent = String(now.getUTCHours()).padStart(2,'0') + ':' + String(now.getUTCMinutes()).padStart(2,'0') + ':' + String(now.getUTCSeconds()).padStart(2,'0') + ' UTC';
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+
+
+</body></html>

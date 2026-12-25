@@ -1,0 +1,6 @@
+{
+  "name": "SAGE-EDGE",
+  "description": "Self-adaptive edge intelligence mission control, hardware digital twin, compression lab, benchmark centre, and live task manager.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
